@@ -679,16 +679,13 @@ html[data-theme="dark"]{color-scheme:dark}
           <div class="choice-grid" id="odOcc"></div>
         </div>
         <div class="od-panel" data-step="2" hidden>
-          <h3 data-i18n="od.h2">What would you like?</h3>
+          <h3 id="odH2" data-i18n="od.h2">What would you like?</h3>
           <div class="choice-grid" id="odProd"></div>
         </div>
         <div class="od-panel" data-step="3" hidden>
           <h3 data-i18n="od.h3">Customize your request</h3>
           <div class="fields">
             <div class="field full" data-f="name"><label for="f-name"><span data-i18n="od.name">Your name</span> <span class="req">*</span></label><input id="f-name" type="text" autocomplete="name" maxlength="80"><div class="err" role="alert"></div></div>
-            <div class="field full" data-f="details"><label for="f-details"><span data-i18n="od.details">Product details</span> <span class="req">*</span></label><textarea id="f-details" maxlength="600"></textarea><div class="err" role="alert"></div></div>
-            <div class="field" data-f="qty"><label for="f-qty"><span data-i18n="od.qty">Quantity</span> <span class="req">*</span></label><input id="f-qty" type="number" inputmode="numeric" min="1" step="1" value="1"><div class="err" role="alert"></div></div>
-            <div class="field" data-f="colors"><label for="f-colors" data-i18n="od.colors">Preferred colors</label><input id="f-colors" type="text" maxlength="100"></div>
             <div class="field" data-f="date"><label for="f-date" data-i18n="od.date">Event date (optional)</label><input id="f-date" type="date"><div class="err" role="alert"></div></div>
             <div class="field full" data-f="notes"><label for="f-notes" data-i18n="od.notes">Additional notes</label><textarea id="f-notes" maxlength="600" style="min-height:84px"></textarea></div>
           </div>
@@ -843,7 +840,7 @@ const I18N = {
     'od.eyebrow': 'Custom orders', 'od.title': 'Create <span class="accent">Your Own Piece</span>',
     'od.text': "Every piece is made just for you. Tell us your idea and we'll continue the conversation on WhatsApp.",
     'od.s1': 'Occasion', 'od.s2': 'Product', 'od.s3': 'Details', 'od.s4': 'Send',
-    'od.h1': 'Select the occasion', 'od.h2': 'What would you like?', 'od.h3': 'Customize your request',
+    'od.h1': 'Select the occasion', 'od.h2': 'What would you like?', 'od.h2b': 'Flower color?', 'wa.color': 'Flower color', 'od.h3': 'Customize your request',
     'od.h4': 'Review & send via WhatsApp',
     'od.name': 'Your name', 'od.details': 'Product details', 'od.qty': 'Quantity', 'od.colors': 'Preferred colors',
     'od.date': 'Event date (optional)', 'od.notes': 'Additional notes',
@@ -912,7 +909,7 @@ const I18N = {
     'od.eyebrow': 'طلبات مخصوصة', 'od.title': 'اعمل <span class="accent">قطعتك بنفسك</span>',
     'od.text': 'كل قطعة بتتعمل مخصوص ليك. قولنا فكرتك وهنكمل الكلام معاك على واتساب.',
     'od.s1': 'المناسبة', 'od.s2': 'المنتج', 'od.s3': 'التفاصيل', 'od.s4': 'الإرسال',
-    'od.h1': 'اختار المناسبة', 'od.h2': 'عايز إيه بالظبط؟', 'od.h3': 'خصّص طلبك',
+    'od.h1': 'اختار المناسبة', 'od.h2': 'عايز إيه بالظبط؟', 'od.h2b': 'لون الورد إيه؟', 'wa.color': 'لون الورد', 'od.h3': 'خصّص طلبك',
     'od.h4': 'راجع طلبك وابعته على واتساب',
     'od.name': 'اسمك', 'od.details': 'تفاصيل المنتج', 'od.qty': 'الكمية', 'od.colors': 'الألوان المفضلة',
     'od.date': 'تاريخ المناسبة (اختياري)', 'od.notes': 'ملاحظات إضافية',
@@ -971,7 +968,7 @@ const OCCASIONS = [
     desc: { en: 'Cards, chocolates and little keepsakes your guests will remember.', ar: 'كروت وشوكولاتة وتذكارات صغيرة ضيوفك مش هينسوها.' } },
   { id: 'bouquets', motif: 'bouquet', tone: 'lilac', image: 'images/bq-04.jpg',
     title: { en: 'Flower Bouquets', ar: 'بوكيهات ورد' },
-    desc: { en: 'Hand-made bouquets for every occasion.', ar: 'بوكيهات ورد متعملة بإيد لكل مناسبة.' } },
+    desc: { en: 'Flower bouquets that make your day even lovelier.', ar: 'بوكيهات ورد تزوّد فرحتك جمال.' } },
   { id: 'additions', motif: 'ribbon', tone: 'night', image: 'images/ad-01.jpg',
     title: { en: 'Add-ons', ar: 'إضافات' },
     desc: { en: 'Little extras to complete your order.', ar: 'إضافات صغيرة تكمّل طلبك.' } }
@@ -993,6 +990,38 @@ const GALLERY = [
   { id: 'eng-14', cat: 'engagement', sub: 'trays', image: 'images/eng-14.jpg', w: 736, h: 920, title: { en: 'Shabka Trays', ar: 'صواني الشبكة' }, desc: { en: '', ar: '' } },
   { id: 'eng-15', pos: 'center 35%', cat: 'engagement', sub: 'trays', image: 'images/eng-15.jpg', w: 562, h: 1000, title: { en: 'Shabka Trays', ar: 'صواني الشبكة' }, desc: { en: '', ar: '' } },
   { id: 'eng-16', cat: 'engagement', sub: 'trays', image: 'images/eng-16.jpg', w: 736, h: 981, title: { en: 'Shabka Trays', ar: 'صواني الشبكة' }, desc: { en: '', ar: '' } },
+  { id: 'emb-01', cat: 'katb', sub: 'printed', image: 'images/emb-01.jpg', w: 686, h: 1200, title: { en: 'Printed Handkerchiefs', ar: 'مناديل مطبوعة' }, desc: { en: '', ar: '' } },
+  { id: 'emb-02', cat: 'katb', sub: 'printed', image: 'images/emb-02.jpg', w: 686, h: 1200, title: { en: 'Printed Handkerchiefs', ar: 'مناديل مطبوعة' }, desc: { en: '', ar: '' } },
+  { id: 'emb-03', cat: 'katb', sub: 'printed', image: 'images/emb-03.jpg', w: 975, h: 1200, title: { en: 'Printed Handkerchiefs', ar: 'مناديل مطبوعة' }, desc: { en: '', ar: '' } },
+  { id: 'emb-04', cat: 'katb', sub: 'printed', image: 'images/emb-04.jpg', w: 900, h: 1200, title: { en: 'Printed Handkerchiefs', ar: 'مناديل مطبوعة' }, desc: { en: '', ar: '' } },
+  { id: 'emb-05', cat: 'katb', sub: 'printed', image: 'images/emb-05.jpg', w: 960, h: 1200, title: { en: 'Printed Handkerchiefs', ar: 'مناديل مطبوعة' }, desc: { en: '', ar: '' } },
+  { id: 'emb-06', cat: 'katb', sub: 'printed', image: 'images/emb-06.jpg', w: 675, h: 1200, title: { en: 'Printed Handkerchiefs', ar: 'مناديل مطبوعة' }, desc: { en: '', ar: '' } },
+  { id: 'emb-07', cat: 'katb', sub: 'printed', image: 'images/emb-07.jpg', w: 900, h: 1200, title: { en: 'Printed Handkerchiefs', ar: 'مناديل مطبوعة' }, desc: { en: '', ar: '' } },
+  { id: 'emb-08', cat: 'katb', sub: 'printed', image: 'images/emb-08.jpg', w: 768, h: 1024, title: { en: 'Printed Handkerchiefs', ar: 'مناديل مطبوعة' }, desc: { en: '', ar: '' } },
+  { id: 'emb-09', cat: 'katb', sub: 'printed', image: 'images/emb-09.jpg', w: 900, h: 1200, title: { en: 'Printed Handkerchiefs', ar: 'مناديل مطبوعة' }, desc: { en: '', ar: '' } },
+  { id: 'emb-10', cat: 'katb', sub: 'printed', image: 'images/emb-10.jpg', w: 735, h: 977, title: { en: 'Printed Handkerchiefs', ar: 'مناديل مطبوعة' }, desc: { en: '', ar: '' } },
+  { id: 'emb-11', cat: 'katb', sub: 'printed', image: 'images/emb-11.jpg', w: 996, h: 1200, title: { en: 'Printed Handkerchiefs', ar: 'مناديل مطبوعة' }, desc: { en: '', ar: '' } },
+  { id: 'emb-12', cat: 'katb', sub: 'printed', image: 'images/emb-12.jpg', w: 932, h: 1200, title: { en: 'Printed Handkerchiefs', ar: 'مناديل مطبوعة' }, desc: { en: '', ar: '' } },
+  { id: 'emb-13', cat: 'katb', sub: 'printed', image: 'images/emb-13.jpg', w: 768, h: 960, title: { en: 'Printed Handkerchiefs', ar: 'مناديل مطبوعة' }, desc: { en: '', ar: '' } },
+  { id: 'prt-01', cat: 'katb', sub: 'embroidered', image: 'images/prt-01.jpg', w: 769, h: 1200, title: { en: 'Embroidered Handkerchiefs', ar: 'مناديل كتب كتاب مطرزة' }, desc: { en: '', ar: '' } },
+  { id: 'prt-02', cat: 'katb', sub: 'embroidered', image: 'images/prt-02.jpg', w: 675, h: 1200, title: { en: 'Embroidered Handkerchiefs', ar: 'مناديل كتب كتاب مطرزة' }, desc: { en: '', ar: '' } },
+  { id: 'prt-03', cat: 'katb', sub: 'embroidered', image: 'images/prt-03.jpg', w: 900, h: 1200, title: { en: 'Embroidered Handkerchiefs', ar: 'مناديل كتب كتاب مطرزة' }, desc: { en: '', ar: '' } },
+  { id: 'prt-04', cat: 'katb', sub: 'embroidered', image: 'images/prt-04.jpg', w: 720, h: 960, title: { en: 'Embroidered Handkerchiefs', ar: 'مناديل كتب كتاب مطرزة' }, desc: { en: '', ar: '' } },
+  { id: 'prt-05', cat: 'katb', sub: 'embroidered', image: 'images/prt-05.jpg', w: 913, h: 1200, title: { en: 'Embroidered Handkerchiefs', ar: 'مناديل كتب كتاب مطرزة' }, desc: { en: '', ar: '' } },
+  { id: 'prt-06', cat: 'katb', sub: 'embroidered', image: 'images/prt-06.jpg', w: 720, h: 835, title: { en: 'Embroidered Handkerchiefs', ar: 'مناديل كتب كتاب مطرزة' }, desc: { en: '', ar: '' } },
+  { id: 'prt-07', cat: 'katb', sub: 'embroidered', image: 'images/prt-07.jpg', w: 900, h: 1200, title: { en: 'Embroidered Handkerchiefs', ar: 'مناديل كتب كتاب مطرزة' }, desc: { en: '', ar: '' } },
+  { id: 'prt-08', cat: 'katb', sub: 'embroidered', image: 'images/prt-08.jpg', w: 960, h: 1200, title: { en: 'Embroidered Handkerchiefs', ar: 'مناديل كتب كتاب مطرزة' }, desc: { en: '', ar: '' } },
+  { id: 'prt-09', cat: 'katb', sub: 'embroidered', image: 'images/prt-09.jpg', w: 925, h: 1200, title: { en: 'Embroidered Handkerchiefs', ar: 'مناديل كتب كتاب مطرزة' }, desc: { en: '', ar: '' } },
+  { id: 'prt-10', cat: 'katb', sub: 'embroidered', image: 'images/prt-10.jpg', w: 904, h: 1200, title: { en: 'Embroidered Handkerchiefs', ar: 'مناديل كتب كتاب مطرزة' }, desc: { en: '', ar: '' } },
+  { id: 'prt-11', cat: 'katb', sub: 'embroidered', image: 'images/prt-11.jpg', w: 900, h: 1200, title: { en: 'Embroidered Handkerchiefs', ar: 'مناديل كتب كتاب مطرزة' }, desc: { en: '', ar: '' } },
+  { id: 'prt-12', cat: 'katb', sub: 'embroidered', image: 'images/prt-12.jpg', w: 720, h: 960, title: { en: 'Embroidered Handkerchiefs', ar: 'مناديل كتب كتاب مطرزة' }, desc: { en: '', ar: '' } },
+  { id: 'prt-13', cat: 'katb', sub: 'embroidered', image: 'images/prt-13.jpg', w: 936, h: 1200, title: { en: 'Embroidered Handkerchiefs', ar: 'مناديل كتب كتاب مطرزة' }, desc: { en: '', ar: '' } },
+  { id: 'prt-14', cat: 'katb', sub: 'embroidered', image: 'images/prt-14.jpg', w: 675, h: 1200, title: { en: 'Embroidered Handkerchiefs', ar: 'مناديل كتب كتاب مطرزة' }, desc: { en: '', ar: '' } },
+  { id: 'prt-15', cat: 'katb', sub: 'embroidered', image: 'images/prt-15.jpg', w: 1200, h: 1200, title: { en: 'Embroidered Handkerchiefs', ar: 'مناديل كتب كتاب مطرزة' }, desc: { en: '', ar: '' } },
+  { id: 'prt-16', cat: 'katb', sub: 'embroidered', image: 'images/prt-16.jpg', w: 900, h: 1200, title: { en: 'Embroidered Handkerchiefs', ar: 'مناديل كتب كتاب مطرزة' }, desc: { en: '', ar: '' } },
+  { id: 'prt-17', cat: 'katb', sub: 'embroidered', image: 'images/prt-17.jpg', w: 900, h: 1200, title: { en: 'Embroidered Handkerchiefs', ar: 'مناديل كتب كتاب مطرزة' }, desc: { en: '', ar: '' } },
+  { id: 'prt-18', cat: 'katb', sub: 'embroidered', image: 'images/prt-18.jpg', w: 900, h: 1200, title: { en: 'Embroidered Handkerchiefs', ar: 'مناديل كتب كتاب مطرزة' }, desc: { en: '', ar: '' } },
+  { id: 'prt-19', cat: 'katb', sub: 'embroidered', image: 'images/prt-19.jpg', w: 675, h: 1200, title: { en: 'Embroidered Handkerchiefs', ar: 'مناديل كتب كتاب مطرزة' }, desc: { en: '', ar: '' } },
   { id: 'frm-01', cat: 'katb', sub: 'fingerprint', image: 'images/frm-01.jpg', w: 812, h: 1000, title: { en: 'Fingerprint', ar: 'بصمة' }, desc: { en: '', ar: '' } },
   { id: 'frm-02', cat: 'katb', sub: 'fingerprint', image: 'images/frm-02.jpg', w: 860, h: 1000, title: { en: 'Fingerprint', ar: 'بصمة' }, desc: { en: '', ar: '' } },
   { id: 'frm-03', cat: 'katb', sub: 'fingerprint', image: 'images/frm-03.jpg', w: 750, h: 1000, title: { en: 'Fingerprint', ar: 'بصمة' }, desc: { en: '', ar: '' } },
@@ -1010,38 +1039,6 @@ const GALLERY = [
   { id: 'frm-15', cat: 'katb', sub: 'fingerprint', image: 'images/frm-15.jpg', w: 752, h: 1000, title: { en: 'Fingerprint', ar: 'بصمة' }, desc: { en: '', ar: '' } },
   { id: 'frm-16', cat: 'katb', sub: 'fingerprint', image: 'images/frm-16.jpg', w: 750, h: 1000, title: { en: 'Fingerprint', ar: 'بصمة' }, desc: { en: '', ar: '' } },
   { id: 'frm-17', cat: 'katb', sub: 'fingerprint', image: 'images/frm-17.jpg', w: 736, h: 981, title: { en: 'Fingerprint', ar: 'بصمة' }, desc: { en: '', ar: '' } },
-  { id: 'emb-01', cat: 'katb', sub: 'embroidered', image: 'images/emb-01.jpg', w: 750, h: 1000, title: { en: 'Embroidered Handkerchiefs', ar: 'مناديل كتب كتاب مطرزة' }, desc: { en: '', ar: '' } },
-  { id: 'emb-02', pos: 'center 45%', cat: 'katb', sub: 'embroidered', image: 'images/emb-02.jpg', w: 641, h: 1000, title: { en: 'Embroidered Handkerchiefs', ar: 'مناديل كتب كتاب مطرزة' }, desc: { en: '', ar: '' } },
-  { id: 'emb-03', pos: 'center 45%', cat: 'katb', sub: 'embroidered', image: 'images/emb-03.jpg', w: 562, h: 1000, title: { en: 'Embroidered Handkerchiefs', ar: 'مناديل كتب كتاب مطرزة' }, desc: { en: '', ar: '' } },
-  { id: 'emb-04', cat: 'katb', sub: 'embroidered', image: 'images/emb-04.jpg', w: 800, h: 1000, title: { en: 'Embroidered Handkerchiefs', ar: 'مناديل كتب كتاب مطرزة' }, desc: { en: '', ar: '' } },
-  { id: 'emb-05', cat: 'katb', sub: 'embroidered', image: 'images/emb-05.jpg', w: 720, h: 960, title: { en: 'Embroidered Handkerchiefs', ar: 'مناديل كتب كتاب مطرزة' }, desc: { en: '', ar: '' } },
-  { id: 'emb-06', cat: 'katb', sub: 'embroidered', image: 'images/emb-06.jpg', w: 761, h: 1000, title: { en: 'Embroidered Handkerchiefs', ar: 'مناديل كتب كتاب مطرزة' }, desc: { en: '', ar: '' } },
-  { id: 'emb-07', cat: 'katb', sub: 'embroidered', image: 'images/emb-07.jpg', w: 720, h: 835, title: { en: 'Embroidered Handkerchiefs', ar: 'مناديل كتب كتاب مطرزة' }, desc: { en: '', ar: '' } },
-  { id: 'emb-08', cat: 'katb', sub: 'embroidered', image: 'images/emb-08.jpg', w: 750, h: 1000, title: { en: 'Embroidered Handkerchiefs', ar: 'مناديل كتب كتاب مطرزة' }, desc: { en: '', ar: '' } },
-  { id: 'emb-09', cat: 'katb', sub: 'embroidered', image: 'images/emb-09.jpg', w: 780, h: 1000, title: { en: 'Embroidered Handkerchiefs', ar: 'مناديل كتب كتاب مطرزة' }, desc: { en: '', ar: '' } },
-  { id: 'emb-10', cat: 'katb', sub: 'embroidered', image: 'images/emb-10.jpg', w: 771, h: 1000, title: { en: 'Embroidered Handkerchiefs', ar: 'مناديل كتب كتاب مطرزة' }, desc: { en: '', ar: '' } },
-  { id: 'emb-11', cat: 'katb', sub: 'embroidered', image: 'images/emb-11.jpg', w: 720, h: 960, title: { en: 'Embroidered Handkerchiefs', ar: 'مناديل كتب كتاب مطرزة' }, desc: { en: '', ar: '' } },
-  { id: 'emb-12', cat: 'katb', sub: 'embroidered', image: 'images/emb-12.jpg', w: 750, h: 1000, title: { en: 'Embroidered Handkerchiefs', ar: 'مناديل كتب كتاب مطرزة' }, desc: { en: '', ar: '' } },
-  { id: 'emb-13', cat: 'katb', sub: 'embroidered', image: 'images/emb-13.jpg', w: 562, h: 1000, title: { en: 'Embroidered Handkerchiefs', ar: 'مناديل كتب كتاب مطرزة' }, desc: { en: '', ar: '' } },
-  { id: 'emb-14', cat: 'katb', sub: 'embroidered', image: 'images/emb-14.jpg', w: 1000, h: 1000, title: { en: 'Embroidered Handkerchiefs', ar: 'مناديل كتب كتاب مطرزة' }, desc: { en: '', ar: '' } },
-  { id: 'emb-15', cat: 'katb', sub: 'embroidered', image: 'images/emb-15.jpg', w: 750, h: 1000, title: { en: 'Embroidered Handkerchiefs', ar: 'مناديل كتب كتاب مطرزة' }, desc: { en: '', ar: '' } },
-  { id: 'emb-16', cat: 'katb', sub: 'embroidered', image: 'images/emb-16.jpg', w: 750, h: 1000, title: { en: 'Embroidered Handkerchiefs', ar: 'مناديل كتب كتاب مطرزة' }, desc: { en: '', ar: '' } },
-  { id: 'emb-17', cat: 'katb', sub: 'embroidered', image: 'images/emb-17.jpg', w: 562, h: 1000, title: { en: 'Embroidered Handkerchiefs', ar: 'مناديل كتب كتاب مطرزة' }, desc: { en: '', ar: '' } },
-  { id: 'emb-18', cat: 'katb', sub: 'embroidered', image: 'images/emb-18.jpg', w: 750, h: 1000, title: { en: 'Embroidered Handkerchiefs', ar: 'مناديل كتب كتاب مطرزة' }, desc: { en: '', ar: '' } },
-  { id: 'emb-19', cat: 'katb', sub: 'embroidered', image: 'images/emb-19.jpg', w: 750, h: 1000, title: { en: 'Embroidered Handkerchiefs', ar: 'مناديل كتب كتاب مطرزة' }, desc: { en: '', ar: '' } },
-  { id: 'emb-20', cat: 'katb', sub: 'embroidered', image: 'images/emb-20.jpg', w: 750, h: 1000, title: { en: 'Embroidered Handkerchiefs', ar: 'مناديل كتب كتاب مطرزة' }, desc: { en: '', ar: '' } },
-  { id: 'emb-21', cat: 'katb', sub: 'embroidered', image: 'images/emb-21.jpg', w: 777, h: 1000, title: { en: 'Embroidered Handkerchiefs', ar: 'مناديل كتب كتاب مطرزة' }, desc: { en: '', ar: '' } },
-  { id: 'prt-01', cat: 'katb', sub: 'printed', image: 'images/prt-01.jpg', w: 753, h: 1000, title: { en: 'Printed Handkerchiefs', ar: 'مناديل مطبوعة' }, desc: { en: '', ar: '' } },
-  { id: 'prt-02', cat: 'katb', sub: 'printed', image: 'images/prt-02.jpg', w: 750, h: 1000, title: { en: 'Printed Handkerchiefs', ar: 'مناديل مطبوعة' }, desc: { en: '', ar: '' } },
-  { id: 'prt-03', cat: 'katb', sub: 'printed', image: 'images/prt-03.jpg', w: 800, h: 1000, title: { en: 'Printed Handkerchiefs', ar: 'مناديل مطبوعة' }, desc: { en: '', ar: '' } },
-  { id: 'prt-04', pos: 'center 40%', cat: 'katb', sub: 'printed', image: 'images/prt-04.jpg', w: 572, h: 1000, title: { en: 'Printed Handkerchiefs', ar: 'مناديل مطبوعة' }, desc: { en: '', ar: '' } },
-  { id: 'prt-05', pos: 'center 40%', cat: 'katb', sub: 'printed', image: 'images/prt-05.jpg', w: 572, h: 1000, title: { en: 'Printed Handkerchiefs', ar: 'مناديل مطبوعة' }, desc: { en: '', ar: '' } },
-  { id: 'prt-06', cat: 'katb', sub: 'printed', image: 'images/prt-06.jpg', w: 812, h: 1000, title: { en: 'Printed Handkerchiefs', ar: 'مناديل مطبوعة' }, desc: { en: '', ar: '' } },
-  { id: 'prt-07', cat: 'katb', sub: 'printed', image: 'images/prt-07.jpg', w: 830, h: 1000, title: { en: 'Printed Handkerchiefs', ar: 'مناديل مطبوعة' }, desc: { en: '', ar: '' } },
-  { id: 'prt-08', pos: 'center 40%', cat: 'katb', sub: 'printed', image: 'images/prt-08.jpg', w: 562, h: 1000, title: { en: 'Printed Handkerchiefs', ar: 'مناديل مطبوعة' }, desc: { en: '', ar: '' } },
-  { id: 'prt-09', cat: 'katb', sub: 'printed', image: 'images/prt-09.jpg', w: 750, h: 1000, title: { en: 'Printed Handkerchiefs', ar: 'مناديل مطبوعة' }, desc: { en: '', ar: '' } },
-  { id: 'prt-10', cat: 'katb', sub: 'printed', image: 'images/prt-10.jpg', w: 735, h: 977, title: { en: 'Printed Handkerchiefs', ar: 'مناديل مطبوعة' }, desc: { en: '', ar: '' } },
-  { id: 'prt-11', cat: 'katb', sub: 'printed', image: 'images/prt-11.jpg', w: 768, h: 960, title: { en: 'Printed Handkerchiefs', ar: 'مناديل مطبوعة' }, desc: { en: '', ar: '' } },
   { id: 'fav-01', pos: 'center 40%', cat: 'favors', sub: null, image: 'images/fav-01.jpg', w: 562, h: 1000, title: { en: 'Favors', ar: 'توزيعات' }, desc: { en: '', ar: '' } },
   { id: 'fav-02', cat: 'favors', sub: null, image: 'images/fav-02.jpg', w: 750, h: 1000, title: { en: 'Favors', ar: 'توزيعات' }, desc: { en: '', ar: '' } },
   { id: 'fav-03', cat: 'favors', sub: null, image: 'images/fav-03.jpg', w: 838, h: 1000, title: { en: 'Favors', ar: 'توزيعات' }, desc: { en: '', ar: '' } },
@@ -1196,7 +1193,11 @@ const ORDER_PRODUCTS = {
     { id: 'favor-save', en: 'Save-the-date cards', ar: 'كروت سيف ذا ديت' }
   ],
   bouquets: [
-    { id: 'bouquet', en: 'Flower bouquet', ar: 'بوكيه ورد' }
+    { id: 'c-white', en: 'White flowers', ar: 'ورد أبيض' },
+    { id: 'c-pink', en: 'Pink flowers', ar: 'ورد وردي' },
+    { id: 'c-red', en: 'Red flowers', ar: 'ورد أحمر' },
+    { id: 'c-purple', en: 'Purple flowers', ar: 'ورد بنفسجي' },
+    { id: 'c-mix', en: 'Mixed colors', ar: 'ألوان مختلطة' }
   ],
   additions: [
     { id: 'addon', en: 'Add-on', ar: 'إضافة' }
@@ -1532,8 +1533,8 @@ const ORDER_PRODUCTS = {
   /* ---------- custom order wizard ---------- */
   const ORDER_OCC = () => OCCASIONS.concat([ORDER_OTHER]);
   const FIELD = id => $('#' + id);
-  function readForm() { return { name: FIELD('f-name').value, details: FIELD('f-details').value, qty: FIELD('f-qty').value, colors: FIELD('f-colors').value, date: FIELD('f-date').value, notes: FIELD('f-notes').value }; }
-  function writeForm(f) { if (!f) return; FIELD('f-name').value = f.name || ''; FIELD('f-details').value = f.details || ''; FIELD('f-qty').value = f.qty || '1'; FIELD('f-colors').value = f.colors || ''; FIELD('f-date').value = f.date || ''; FIELD('f-notes').value = f.notes || ''; }
+  function readForm() { return { name: FIELD('f-name').value, date: FIELD('f-date').value, notes: FIELD('f-notes').value }; }
+  function writeForm(f) { if (!f) return; FIELD('f-name').value = f.name || ''; FIELD('f-date').value = f.date || ''; FIELD('f-notes').value = f.notes || ''; }
   function todayStr() { const d = new Date(); return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); }
 
   function renderOrder() {
@@ -1543,6 +1544,7 @@ const ORDER_PRODUCTS = {
     }).join('');
     $('#odOcc').innerHTML = ORDER_OCC().map(o => `<button class="choice" type="button" data-occ="${o.id}" aria-pressed="${state.occ === o.id}"><strong>${esc(L(o.title))}</strong><small>${esc(L(o.desc))}</small></button>`).join('');
     const prods = ORDER_PRODUCTS[state.occ] || [];
+    const h2 = $('#odH2'); if (h2) h2.textContent = t(state.occ === 'bouquets' ? 'od.h2b' : 'od.h2');
     $('#odProd').innerHTML = prods.map(p => `<button class="choice" type="button" data-prod="${p.id}" aria-pressed="${state.prod === p.id}"><strong>${esc(L(p))}</strong></button>`).join('');
     $$('.od-panel').forEach(p => { p.hidden = Number(p.dataset.step) !== state.step; });
     $('#odBack').hidden = state.step === 1; $('#odNext').hidden = state.step === 4;
@@ -1556,11 +1558,9 @@ const ORDER_PRODUCTS = {
     f.classList.toggle('invalid', !!msg); const e = f.querySelector('.err'); if (e) e.textContent = msg || '';
   }
   function validateFields() {
-    const f = readForm(); let ok = true; const q = Number(f.qty);
+    const f = readForm(); let ok = true;
     const chk = (name, bad, key) => { setErr(name, bad ? t(key) : ''); if (bad) ok = false; };
     chk('name', !f.name.trim(), 'val.name');
-    chk('details', !f.details.trim(), 'val.details');
-    chk('qty', !(Number.isInteger(q) && q >= 1), 'val.qty');
     chk('date', !!f.date && f.date < todayStr(), 'val.date');
     return ok;
   }
@@ -1568,9 +1568,8 @@ const ORDER_PRODUCTS = {
     const f = readForm(), occ = ORDER_OCC().find(o => o.id === state.occ), prod = (ORDER_PRODUCTS[state.occ] || []).find(p => p.id === state.prod);
     const lines = [t('wa.hello'), t('wa.intro'), ''];
     const add = (k, v) => { if (v && String(v).trim()) lines.push('• ' + t(k) + ': ' + String(v).trim()); };
-    add('wa.name', f.name); add('wa.occasion', occ ? L(occ.title) : ''); add('wa.product', prod ? L(prod) : '');
-    add('wa.details', f.details); add('wa.qty', f.qty); add('wa.colors', f.colors);
-    if (f.date) { const p = f.date.split('-').map(Number); add('wa.date', new Date(p[0], p[1] - 1, p[2]).toLocaleDateString(isRTL() ? 'ar-EG' : 'en-GB', { day: 'numeric', month: 'long', year: 'numeric' })); }
+    add('wa.name', f.name); add('wa.occasion', occ ? L(occ.title) : ''); add(state.occ === 'bouquets' ? 'wa.color' : 'wa.product', prod ? L(prod) : '');
+        if (f.date) { const p = f.date.split('-').map(Number); add('wa.date', new Date(p[0], p[1] - 1, p[2]).toLocaleDateString(isRTL() ? 'ar-EG' : 'en-GB', { day: 'numeric', month: 'long', year: 'numeric' })); }
     add('wa.notes', f.notes);
     lines.push('', t('wa.thanks'));
     return lines.join('\n');
@@ -1591,7 +1590,7 @@ const ORDER_PRODUCTS = {
   function odBack() { state.step = Math.max(1, state.step - 1); renderOrder(); }
   function startOrderFrom(it) {
     state.occ = it.cat; state.prod = null; state.step = 2;
-    const d = FIELD('f-details'); if (!d.value.trim()) d.value = t('od.inspired') + ': ' + L(it.title);
+    const d = FIELD('f-notes'); if (!d.value.trim()) d.value = t('od.inspired') + ': ' + L(it.title);
     renderOrder(); scrollToId('order');
   }
 
