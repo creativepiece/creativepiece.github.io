@@ -549,6 +549,13 @@ html[data-theme="dark"]{color-scheme:dark}
 @keyframes fxGlow{from{transform:scale(.9);opacity:.55}to{transform:scale(1.12);opacity:1}}
 @media (max-width:700px){.fx-butterfly{width:26px;height:26px}}
 
+
+/* ===== date input mobile fix ===== */
+.field,.fields,.od-panel,.od-step{min-width:0;max-width:100%}
+.field input[type=date]{display:block;width:100%;max-width:100%;min-width:0;box-sizing:border-box;-webkit-appearance:none;appearance:none;height:3.1em;line-height:1.2;text-align:start;overflow:hidden}
+.field input[type=date]::-webkit-date-and-time-value{text-align:start;min-width:0}
+.field input[type=date]::-webkit-datetime-edit{padding:0;display:block}
+.field input[type=date]::-webkit-calendar-picker-indicator{margin:0;padding:0}
 </style>
 </head>
 <body>
