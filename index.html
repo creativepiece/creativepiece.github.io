@@ -514,6 +514,41 @@ html[data-theme="dark"]{color-scheme:dark}
 
 .about-visual .ring{inset:50% auto auto 50%!important;width:calc(min(100%,420px) + 30px);aspect-ratio:1;height:auto;translate:-50% -50%;border-radius:50%!important;border:2px dashed var(--rose);opacity:.7}
 
+/* ===== decorative motion ===== */
+.fx{position:absolute;inset:0;overflow:hidden;pointer-events:none;z-index:0}
+.hero>.container,.section>.container,.section>.wrap{position:relative;z-index:1}
+.section{position:relative;overflow-x:clip}
+.fx-s{position:absolute;display:block;animation:fxFloat var(--d) ease-in-out var(--dl) infinite alternate;will-change:transform}
+.fx-s svg,.fx-fly svg,.fx-trail svg{display:block;width:100%;height:100%}
+.fx-sparkle{animation:fxTwinkle calc(var(--d)*.35) ease-in-out var(--dl) infinite alternate}
+.fx-heart{animation-name:fxFloat,fxBeat;animation-duration:var(--d),2.4s;animation-timing-function:ease-in-out;animation-iteration-count:infinite;animation-direction:alternate;animation-delay:var(--dl),0s}
+.fx-butterfly .bf-wings,.fx-s .bf-wings{transform-origin:12px 12px;animation:fxFlap .55s ease-in-out infinite alternate}
+@keyframes fxFloat{from{transform:translate(0,0) rotate(0)}to{transform:translate(var(--dx),var(--dy)) rotate(var(--r))}}
+@keyframes fxTwinkle{from{transform:scale(.4) rotate(0);filter:brightness(1)}to{transform:scale(1.15) rotate(45deg);filter:brightness(1.25)}}
+@keyframes fxBeat{from{scale:1}to{scale:1.18}}
+@keyframes fxFlap{from{transform:scaleX(1)}to{transform:scaleX(.3)}}
+/* butterfly that crosses the hero */
+.fx-fly{position:absolute;inset:0;pointer-events:none;z-index:2;overflow:hidden}
+.fx-fly-y{position:absolute;top:18%;left:0;width:100%;animation:fxFlyY 11s ease-in-out infinite alternate}
+.fx-butterfly{position:absolute;left:0;width:34px;height:34px;color:var(--orchid);filter:drop-shadow(0 6px 8px rgba(130,47,165,.35));animation:fxFlyX 22s linear 2s infinite}
+@keyframes fxFlyX{0%{transform:translateX(-12vw) rotate(8deg);opacity:0}6%{opacity:1}50%{transform:translateX(50vw) rotate(-6deg)}94%{opacity:1}100%{transform:translateX(112vw) rotate(10deg);opacity:0}}
+@keyframes fxFlyY{0%{transform:translateY(0)}25%{transform:translateY(60px)}50%{transform:translateY(-10px)}75%{transform:translateY(90px)}100%{transform:translateY(20px)}}
+[dir="rtl"] .fx-butterfly{animation-name:fxFlyXr}
+@keyframes fxFlyXr{0%{transform:translateX(112vw) scaleX(-1) rotate(8deg);opacity:0}6%{opacity:1}50%{transform:translateX(50vw) scaleX(-1) rotate(-6deg)}94%{opacity:1}100%{transform:translateX(-12vw) scaleX(-1) rotate(10deg);opacity:0}}
+/* top scroll progress */
+.fx-progress{position:fixed;top:0;left:0;right:0;height:3px;background:var(--grad-main);transform-origin:0 50%;transform:scaleX(0);z-index:400;pointer-events:none}
+[dir="rtl"] .fx-progress{transform-origin:100% 50%}
+/* cursor sparkles */
+.fx-trail{position:fixed;z-index:500;pointer-events:none;animation:fxTrail .8s ease-out forwards}
+@keyframes fxTrail{from{opacity:.9;transform:translate(0,0) scale(1) rotate(0)}to{opacity:0;transform:translate(var(--tx),var(--ty)) scale(.2) rotate(120deg)}}
+/* card tilt + soft shine */
+@media (hover:hover) and (pointer:fine){.occ-card{transform:perspective(900px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));transition:transform .18s ease-out,box-shadow .3s}}
+/* gentle breathing glow behind the hero logo */
+.hero-stage{position:relative}
+.hero-stage::before{content:"";position:absolute;inset:6%;border-radius:50%;background:radial-gradient(closest-side,rgba(196,140,203,.55),transparent 70%);filter:blur(18px);animation:fxGlow 5s ease-in-out infinite alternate;z-index:-1}
+@keyframes fxGlow{from{transform:scale(.9);opacity:.55}to{transform:scale(1.12);opacity:1}}
+@media (max-width:700px){.fx-butterfly{width:26px;height:26px}}
+
 </style>
 </head>
 <body>
@@ -1720,6 +1755,66 @@ const ORDER_PRODUCTS = {
   if (hot && hot.snapshot) hot.snapshot(() => ({ lang: state.lang, theme: state.theme, sub: state.sub, filter: state.filter, step: state.step, occ: state.occ, prod: state.prod, f: readForm() }));
   const start = () => (hot && hot.ready) ? hot.ready(boot) : boot((hot && hot.data) || {});
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start); else start();
+})();
+
+/* ---------- decorative motion (shapes, flying butterfly, sparkle trail, tilt, scroll bar) ---------- */
+(function () {
+  'use strict';
+  var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (reduce) return;
+  var fine = window.matchMedia && matchMedia('(hover: hover) and (pointer: fine)').matches;
+  var narrow = window.innerWidth < 700;
+  var SVG = {
+    petal: '<svg viewBox="0 0 24 24"><path d="M12 2C19 8 19 16 12 22C5 16 5 8 12 2Z" fill="currentColor"/></svg>',
+    sparkle: '<svg viewBox="0 0 24 24"><path d="M12 1l2.2 8.8L23 12l-8.8 2.2L12 23l-2.2-8.8L1 12l8.8-2.2z" fill="currentColor"/></svg>',
+    heart: '<svg viewBox="0 0 24 24"><path d="M12 21s-8-5.2-8-11a4.5 4.5 0 0 1 8-2.8A4.5 4.5 0 0 1 20 10c0 5.8-8 11-8 11z" fill="currentColor"/></svg>',
+    butterfly: '<svg viewBox="0 0 24 24"><g class="bf-wings"><path d="M12 12C8 3 1 4 2 9.5S8 15 12 12z" fill="currentColor"/><path d="M12 12C16 3 23 4 22 9.5S16 15 12 12z" fill="currentColor"/><path d="M12 12C9 14 4 15 5.5 19.5S11 20 12 12z" fill="currentColor" opacity=".8"/><path d="M12 12C15 14 20 15 18.5 19.5S13 20 12 12z" fill="currentColor" opacity=".8"/></g></svg>'
+  };
+  var TYPES = ['petal', 'sparkle', 'heart', 'butterfly', 'petal', 'sparkle'];
+  var COLORS = ['var(--lilac)', 'var(--blush)', 'var(--rose-light)', 'var(--orchid)', 'var(--petal)'];
+  function rnd(a, b) { return a + Math.random() * (b - a); }
+  function layer(host, count, opts) {
+    if (!host) return;
+    var box = document.createElement('div'); box.className = 'fx'; box.setAttribute('aria-hidden', 'true');
+    var html = '';
+    for (var i = 0; i < count; i++) {
+      var type = TYPES[i % TYPES.length], size = rnd(opts.min, opts.max);
+      if (type === 'butterfly') size *= 1.25;
+      html += '<span class="fx-s fx-' + type + '" style="left:' + rnd(2, 96).toFixed(1) + '%;top:' + rnd(3, 92).toFixed(1) + '%;width:' + size.toFixed(0) + 'px;height:' + size.toFixed(0) + 'px;color:' + COLORS[(i * 7) % COLORS.length] + ';opacity:' + rnd(opts.o1, opts.o2).toFixed(2) + ';--d:' + rnd(7, 15).toFixed(1) + 's;--dl:-' + rnd(0, 12).toFixed(1) + 's;--dx:' + rnd(-26, 26).toFixed(0) + 'px;--dy:' + rnd(-34, 34).toFixed(0) + 'px;--r:' + rnd(-40, 40).toFixed(0) + 'deg">' + SVG[type] + '</span>';
+    }
+    box.innerHTML = html; host.insertBefore(box, host.firstChild);
+  }
+  function init() {
+    var hero = document.querySelector('.hero');
+    layer(hero, narrow ? 10 : 16, { min: 12, max: 30, o1: .35, o2: .75 });
+    ['occasions', 'reviews', 'about', 'order'].forEach(function (id) { layer(document.getElementById(id), narrow ? 4 : 7, { min: 12, max: 26, o1: .22, o2: .45 }); });
+    if (hero) {
+      var fly = document.createElement('div'); fly.className = 'fx-fly'; fly.setAttribute('aria-hidden', 'true');
+      fly.innerHTML = '<div class="fx-fly-y"><span class="fx-butterfly">' + SVG.butterfly + '</span></div>'; hero.appendChild(fly);
+    }
+    // scroll progress bar
+    var bar = document.createElement('div'); bar.className = 'fx-progress'; document.body.appendChild(bar);
+    var ticking = false;
+    function upd() { var h = document.documentElement; var m = h.scrollHeight - h.clientHeight; bar.style.transform = 'scaleX(' + (m > 0 ? Math.min(1, h.scrollTop / m) : 0) + ')'; ticking = false; }
+    window.addEventListener('scroll', function () { if (!ticking) { ticking = true; requestAnimationFrame(upd); } }, { passive: true }); upd();
+    if (!fine) return;
+    // sparkle trail
+    var last = 0, live = 0;
+    window.addEventListener('pointermove', function (e) {
+      var now = performance.now(); if (now - last < 70 || live > 14) return; last = now; live++;
+      var s = document.createElement('span'); s.className = 'fx-trail'; s.innerHTML = SVG.sparkle;
+      var sz = rnd(8, 16); s.style.cssText = 'left:' + (e.clientX - sz / 2) + 'px;top:' + (e.clientY - sz / 2) + 'px;width:' + sz + 'px;height:' + sz + 'px;color:' + COLORS[(Math.random() * COLORS.length) | 0] + ';--tx:' + rnd(-18, 18).toFixed(0) + 'px;--ty:' + rnd(8, 30).toFixed(0) + 'px';
+      document.body.appendChild(s); setTimeout(function () { s.remove(); live--; }, 800);
+    }, { passive: true });
+    // card tilt
+    document.addEventListener('pointermove', function (e) {
+      var c = e.target.closest && e.target.closest('.occ-card'); if (!c) return;
+      var r = c.getBoundingClientRect(), x = (e.clientX - r.left) / r.width - .5, y = (e.clientY - r.top) / r.height - .5;
+      c.style.setProperty('--rx', (-y * 7).toFixed(2) + 'deg'); c.style.setProperty('--ry', (x * 9).toFixed(2) + 'deg');
+    }, { passive: true });
+    document.addEventListener('pointerout', function (e) { var c = e.target.closest && e.target.closest('.occ-card'); if (c && !c.contains(e.relatedTarget)) { c.style.setProperty('--rx', '0deg'); c.style.setProperty('--ry', '0deg'); } });
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();
 })();
 
 </script>
